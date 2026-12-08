@@ -2471,6 +2471,321 @@ Description: Bureau « Rabaska OS » pour Lubuntu (LXQt)
 
 Package: boreal-desktop
 Architecture: amd64
+Version: 3.6.22
+Priority: optional
+Section: x11
+Maintainer: MR Services <apt@mrservices.ca>
+Depends: lxqt-panel, openbox, lxqt-session, sddm, python3, python3-pyqt5,
+ qt5-style-kvantum, papirus-icon-theme, network-manager,
+ network-manager-applet,
+ pcmanfm-qt, brightnessctl, gvfs, gvfs-backends, gvfs-fuse, qps,
+ zram-tools, udev, libglib2.0-bin, squeekboard,
+ qml6-module-qtquick-virtualkeyboard
+Recommends: chromium-browser | chromium, thunderbird, lximage-qt, lxtask,
+ va-driver-all, vainfo, mesa-va-drivers, mesa-vdpau-drivers,
+ qml6-module-qtquick-controls | qml-module-qtquick-controls2,
+ qml6-module-qtquick-window | qml-module-qtquick-window2,
+ orca, speech-dispatcher, language-pack-en, language-pack-en-base
+Filename: pool/main/b/boreal-desktop/boreal-desktop_3.6.22_amd64.deb
+Size: 15250044
+MD5sum: 8d79ce436fff539a4db5ff0fd55f1354
+SHA1: 7e17047746240b58e01daad1c4747f917d0deab1
+SHA256: acea7d2ac8d7bebddafc10f5e0a78629e70aa9a586488928ad86b95ae6badac9
+SHA512: 08d10c7f4438720f88672a6fa86a86a5b4512de632713d898b7ca89e2487ca82d23a0603ad5a0a29bb437f311ae1d1be63181d9757072bd0d78595a2dc33f631
+Description: Bureau « Rabaska OS » pour Lubuntu (LXQt)
+ Thème crème & terracotta à plat (sans compositeur), polices Hanken Grotesk
+ + Newsreader, menu natif LXQt, écran de connexion SDDM et assistant de
+ premier démarrage. Défauts d'interface au niveau système (survivent aux
+ mises à jour via conffiles ; les nouveaux comptes héritent via /etc/skel).
+ .
+ Outillage Rust natif ultra-léger : boreal-tune (binaire statique, zéro
+ dépendance) adapte la machine à SON matériel à chaque démarrage —
+ ordonnanceur disque par type (HDD/SSD), ZRAM dimensionné selon la RAM,
+ réglages mémoire sysctl, plafonnement des journaux. Tout est journalisé
+ dans journald (journalctl -t boreal-tune).
+ .
+ Depuis la 3.1.0, le menu Démarrer réécrit en Rust (boreal-menu-rs, rendu
+ 100% logiciel iced/tiny-skia, zéro API GPU) est livré EN COHABITATION à
+ /usr/local/bin/boreal-menu-rs. Le menu Python reste l'actif : le raccourci
+ Super, les .desktop et l'autostart sont inchangés. Pour l'essayer :
+ pkill -f '/usr/local/bin/boreal-menu' ; setsid boreal-menu-rs --daemon &
+ (les deux partagent le verrou d'instance, Super bascule donc le Rust).
+ Voir PROTOCOLE-TEST-MENU-RUST.md.
+ .
+ La 3.6.22 sort Python des outils de l'acheteur et allège la barre.
+ Paramètres, Informations système, Langue et Dépannage réseau étaient des
+ scripts Python/tkinter ; ce sont maintenant des binaires Rust (rendu
+ logiciel), sous les mêmes noms. Mesuré sur le poste de dev : fenêtre
+ affichée en 20 à 50 ms au lieu de 65 à 160 ms, et 15 Mo de mémoire au
+ lieu de 26 à 30 Mo. Le choix de langue ne ferme plus la session si
+ l'installation a été refusée.
+ .
+ L'icône Wi-Fi ne se réveille plus toutes les 4 secondes : elle dort
+ jusqu'à ce que NetworkManager signale un changement. Elle attend la barre
+ au lieu d'abandonner si elle démarre avant elle, revient après une
+ bascule clair/sombre, et une seule instance reste quand deux sont
+ lancées.
+ .
+ Deux résidents Rust sont livrés EN COHABITATION, sans être lancés :
+ boreal-bluetooth (6 Mo, à la place de blueman-applet, 117 Mo) et
+ boreal-impression (3 Mo, à la place de l'applet d'impression, 43 Mo).
+ blueman-applet et l'applet d'impression restent les actifs tant que
+ l'appairage et les avis n'ont pas été essayés sur un portable. Leurs
+ lanceurs sont dans /usr/share/boreal/essai/.
+ .
+ La 3.6.21 fait réellement garder le cœur 0 au bureau. Le service de la
+ 3.6.15 (boreal-priorite, un script shell) ne plaçait aucun processus : il
+ écartait les fils du noyau par un test de taille sur /proc/PID/cmdline, et
+ /proc annonce toujours une taille de 0. Les applications n'ont donc jamais
+ quitté le cœur du bureau, et le script parcourait /proc quatre fois par
+ seconde pour rien. Il est remplacé par un binaire Rust qui place les
+ processus, et que le noyau prévient quand un programme démarre : plus de
+ parcours périodique, hors d'un contrôle toutes les 10 secondes. C'est la
+ PREMIÈRE version où les applications sont réellement tenues hors du cœur
+ 0 : à essayer sur un portable avant la vente. Coupe-circuit :
+ « sudo touch /etc/boreal/no-priorite », puis redémarrer.
+ .
+ La 3.6.20 outille le mode développement. Passer au canal de développement
+ installe rabaska-dev, qui envoie les journaux du portable au poste du
+ mainteneur sur le réseau local ; revenir en production le purge, jeton
+ d'appairage compris. La commande rabaska-mesure (mesure « lent à froid »)
+ est livrée, jamais lancée d'office.
+ .
+ La 3.6.19 s'attaque au « lent à froid, vif à chaud » des portables sur
+ eMMC. Les mises à jour de sécurité d'une machine éteinte la nuit ne
+ partent plus dès le démarrage mais 15 à 30 minutes après, et sautent si
+ une passe a réussi il y a moins de 20 h. Sur une racine eMMC, l'écriture
+ différée est bornée à 16/48 Mo au lieu de 5/15 % de la RAM : une rafale
+ d'écriture ne fige plus le bureau. Le GPU Intel ne démarre plus à sa
+ fréquence minimale (plancher relevé à RP1) : les premiers mouvements de
+ fenêtre ne saccadent plus.
+ .
+ La 3.6.18 rend les mises à jour publiées visibles sans attendre la nuit.
+ La fenêtre et le vérificateur se contentaient des listes déjà présentes,
+ que seul le passage de nuit rafraîchit : la fenêtre disait « à jour »
+ alors qu'une version attendait. Ils rafraîchissent désormais les listes
+ eux-mêmes, sans mot de passe (unité boreal-update-listes, autorisée par
+ une règle polkit limitée à son démarrage).
+ .
+ La 3.6.17 permet de changer de canal depuis la fenêtre des mises à
+ jour : cinq clics sur le logo révèlent « Passer au canal de
+ développement » ; une machine en développement l'affiche et propose
+ « Revenir à la production », qui rétrograde les paquets Rabaska aux
+ versions de stable.
+ .
+ Elle fait aussi de la fenêtre Rabaska le seul gestionnaire de mises à
+ jour. Plusieurs programmes lançaient apt chacun de leur côté et se
+ disputaient son verrou : la mise à jour échouait en « code 100 ».
+ apt-daily et apt-daily-upgrade sont masqués ; boreal-update-nuit rafraîchit
+ les listes et lance unattended-upgrade la nuit, sur le même périmètre
+ qu'avant. lubuntu-update est désactivé, et la montée de version d'Ubuntu
+ n'est plus proposée. Si un autre programme tient encore le verrou, la
+ fenêtre attend qu'il ait fini au lieu d'échouer.
+ .
+ La 3.6.16 arrête les fenêtres « Erreur lors du chargement de
+ l'extension » à chaque ouverture de Chromium : le lanceur ne passe plus
+ les descripteurs des extensions épinglées à --load-extension.
+ .
+ La 3.6.15 garde le cœur 0 au bureau. Les applications, y compris
+ le Chromium préchargé, tournent sur les autres cœurs et ne peuvent
+ pas les reprendre. Le bureau reste cliquable pendant qu'elles démarrent.
+ .
+ La 3.6.14 pose l'icône Wi-Fi Rust (boreal-reseau) dans la barre.
+ Elle reste visible hors de portée. nm-tray et nm-applet sont masqués ;
+ NetworkManager reste le moteur.
+ .
+ La 3.6.13 corrige la boîte noire (montage FAT32 seulement, journaux
+ root:adm 0640), l'assistant réseau, la langue et l'installation Edge
+ (plus de commande root construite par le shell). Thunderbird entre
+ dans les mises à jour automatiques. Les deux extensions Chromium ne
+ se mettent plus à jour toutes seules depuis Google.
+ .
+ La 3.6.12 enlève /usr/local/bin/lxqt-panel. Ce fichier Rabaska passait
+ devant le vrai panneau et le faisait quitter sous Wayland. Réinstaller
+ lxqt-panel ne changeait rien : la session relançait notre fichier.
+ La mise à jour le supprime. Au redémarrage, la barre revient.
+ .
+ La 3.6.11 met l'applet NetworkManager dans la barre à la place de
+ nm-tray. nm-tray est une liste trop courte, et son icône disparaît
+ dès qu'aucun réseau connu n'est à portée : chez le client, plus moyen
+ de voir les Wi-Fi autour. nm-applet --indicator reste affiché et
+ ouvre la liste habituelle (signal, cadenas, mot de passe). Le bouton
+ Démarrer, martelé, n'empile plus plusieurs menus.
+ .
+ La 3.6.10 rend le bureau réactif sur les portables à 4 fils, et pose
+ l'outil de mises à jour dans la barre tant qu'une mise à jour est
+ disponible. boreal-tune ne choisit plus le gouverneur « powersave »
+ (il laissait un i5 Intel au ralenti entre deux clics) et compresse la
+ mémoire en lz4 dès que la RAM est à 4 Go ou moins. L'icône vit dans le
+ plateau de la barre (à côté du son et de l'horloge) ; un clic ouvre la
+ fenêtre. Elle disparaît au passage suivant, quand il n'y a plus rien.
+ .
+ La 3.6.8 fait vraiment tourner boreal-tune à la mise à jour. Son unité
+ est Type=oneshot avec RemainAfterExit=yes : elle reste « active (exited) »
+ après le premier boot, et le « systemctl start » du postinst y était donc
+ un no-op silencieux. Depuis toujours, chaque boreal-tune neuf livré par
+ apt n'était appliqué qu'au reboot suivant. Corrigé en restart.
+ .
+ La 3.6.7 rend le Wi-Fi réactif et n'affiche plus qu'une seule icône
+ réseau. Ubuntu livre wifi.powersave = 3 ; mesuré au banc, l'économie
+ d'énergie multipliait la latence par trois à dix (548-709 ms contre
+ 67-190 ms) et quadruplait la perte de paquets. boreal-tune la désactive
+ désormais à chaque démarrage. Par ailleurs nm-tray et nm-applet
+ démarraient tous deux depuis /etc/xdg/autostart : nm-applet est masqué.
+ .
+ La 3.6.6 empêche le wrapper lxqt-panel de tuer la barre des tâches. Il
+ forçait QT_QPA_PLATFORM=xcb sans condition pour placer les bulles d'aide
+ au-dessus de la barre ; sans serveur X joignable (labwc sans DISPLAY),
+ le panneau mourait au démarrage et rien ne le rattrapait — plus de barre
+ des tâches à chaque connexion. Le wrapper vérifie désormais que xcb tient
+ et retombe sinon sur la plateforme native : on perd le placement des
+ bulles, jamais la barre. La réassurance panneau/bureau relance également
+ sans DISPLAY au lieu d'y renoncer.
+ .
+ La 3.6.5 rend bruyant l'échec de la locale système. Le choix de langue
+ du premier allumage a besoin de root pour /etc/default/locale — c'est ce
+ fichier que lit la session graphique. Si l'élévation est refusée, le
+ bureau repart dans l'ancienne langue ; l'assistant annonçait quand même
+ « Tout est prêt » parce que le résultat de pkexec était jeté. Le verdict
+ est désormais vérifié sur le fichier système et journalisé.
+ .
+ Depuis la 3.6.3~beta5, le raccourci Super / panneau lance le menu Rust
+ (boreal-menu = boreal-menu-rs) pour que lang=en bascule l'UI immédiatement.
+ L'ancien Python reste en secours manuel : boreal-menu-py.
+ .
+ La 3.1.1 ajoute boreal-wait : attente evenementielle de processus
+ (pidfd_open + poll) utilisee par boreal-theme-toggle a la place de ses
+ boucles « pgrep ; sleep 0.2 ». Mesure sur un processus mettant ~250 ms a
+ fermer : 405 ms -> 257 ms par attente, et il y en a trois sur ce chemin de
+ clic. Le script retombe sur ses anciennes boucles si boreal-wait est
+ absent.
+ .
+ La 3.1.2 livre les 8 correctifs de l'audit adverse du menu Rust (clic
+ exterieur ferme le menu, rafale de Super ne tue plus le pont SIGUSR1, plus
+ de fenetre orpheline ni de zombies, Retour fidele pendant le debounce,
+ verrou degrade non silencieux, hauteur de barre exacte), les coins arrondis
+ reellement transparents sous labwc (rectangle assume sur X11), l'assistant
+ boreal-welcome-rs en cohabitation, boreal-selfheal sur boreal-wait, et la
+ reparation de boreal-language (plantait a l'ouverture).
+ .
+ La 3.2.0 ajoute le gestionnaire de mises a jour Rabaska (boreal-update et
+ boreal-update-verif, Rust, rendu 100% logiciel), son action polkit en
+ francais, son entree de menu « Mises a jour » et son minuteur systemd
+ UTILISATEUR (verification quotidienne, notification en francais, un clic
+ ouvre la fenetre). EN COHABITATION : lubuntu-update-notifier,
+ unattended-upgrades, Discover et PackageKit restent installes et actifs, et
+ /etc/update-manager/release-upgrades n'est pas touche. Aucun retrait avant
+ validation sur portable physique.
+ .
+ La 3.3.0 rend les convertibles 360° utilisables au doigt. Écran replié en
+ tablette, cliquer dans un champ texte n'ouvrait AUCUN clavier : la machine
+ devenait inutilisable sans clavier physique. Le paquet ajoute
+ boreal-tablette (Rust, zéro dépendance hors libc), qui suit le contacteur
+ SW_TABLET_MODE du noyau et bascule la clé d'accessibilité que le clavier à
+ l'écran surveille — sans scrutation : le processus dort dans read(2) et ne
+ consomme aucun temps CPU tant que l'écran ne bouge pas. Sont livrés avec
+ lui son unité systemd UTILISATEUR (activée pour tous les comptes au
+ premier install), une règle udev qui donne à la session la lecture du SEUL
+ périphérique à commutateurs, et un lanceur d'autostart.
+ .
+ AUCUNE RÉGRESSION sur un portable ordinaire, qui reste l'immense majorité
+ du parc : la clé part à false, et le lanceur ne démarre même pas le clavier
+ sur une machine dépourvue de contacteur de mode tablette — rien de résident
+ en plus, pas un octet de mémoire. Le clavier lui-même (squeekboard) est un
+ Recommends : installé par défaut, il peut être écarté sur une machine dont
+ on sait qu'elle ne se replie pas.
+ .
+ La 3.6.1 affiche le logo R (Rabaska OS) partout où l'acheteur le voit,
+ et livre l'accessibilité du premier allumage : quatre questions (style,
+ taille du texte, couleurs, rythme), palettes « plus distinctes » et
+ « plus contrastées », les mêmes choix réversibles dans Affichage et
+ confort, et Orca en Recommends. L'assistant Rust est le chemin du
+ premier jour.
+ .
+ La 3.6.2 remplace le filigrane « Boréal » du fond d'écran (clair et
+ sombre), du splash Plymouth et des diapositives de l'installeur par
+ « Rabaska » / « Rabaska OS ». Identifiants internes (boreal-*, canal
+ Boreal:stable) inchangés.
+ .
+ La 3.6.4 (stable apt) consolide la validation labo beta15 : cycle de vie
+ panneau/bureau/menu separe (assurer_panel, assurer_desktop), theme-toggle
+ avec DISPLAY, heal_session sans redemarrage graphique, menu flash-close
+ (grace 400 ms), boreal-tablette anti-gel (exit 3, StartLimit), tooltips EN
+ monolingues, Plymouth/GRUB Rabaska dans le .deb.
+ .
+ La 3.6.3~beta15 (canal beta, pas apt prod) sépare le cycle de vie du panneau
+ (assurer_panel), du bureau (assurer_desktop) et du menu ; boreal-theme-toggle
+ capture DISPLAY avant pkill lxqt-panel ; heal_session ne redémarre plus le
+ stack graphique (fichiers locale uniquement).
+ .
+ La 3.6.3~beta14 (canal beta, pas apt prod) corrige le flash-close du menu
+ Start : Unfocused parasite à l'ouverture (XWayland) est ignoré jusqu'à
+ Focused + grâce 400 ms — le panneau reste ouvert et cliquable.
+ .
+ La 3.6.3~beta13 (canal beta, pas apt prod) coupe le gel crash-loop
+ boreal-tablette sur portable ordinaire : sonde partielle → exit 3
+ (SuccessExitStatus), StartLimit* dans [Unit], RestartPreventExitStatus=8.
+ Conserve tooltips monolingues, menu ancré, Plymouth/GRUB Rabaska, heal-session.
+ .
+ La 3.6.3~beta12 (canal beta, pas apt prod) retire WAYLAND_DISPLAY du
+ processus menu pour forcer vraiment XWayland (ancrage bas-gauche) tout en
+ réinjectant Wayland aux apps lancées.
+ .
+ La 3.6.3~beta11 (canal beta, pas apt prod) force les tooltips barre
+ strictement monolingues selon lang= (plus de « Light / Dark » / mélange
+ FR+EN sur la même barre) ; wrapper lxqt-panel xcb ; menu ancré XWayland ;
+ coins opaques ; GRUB_DISTRIBUTOR=Rabaska OS + dracut.
+ .
+ La 3.6.3~beta10 (canal beta, pas apt prod) ancre le menu Start sous XWayland
+ (Wayland ignore Position/move_to), supprime les coins noirs (fenêtre opaque +
+ rayon), force les Name= EN de TOUTES les tuiles quicklaunch (rename_app FR),
+ lance lxqt-panel via wrapper xcb pour tooltips au-dessus, livre
+ GRUB_DISTRIBUTOR=Rabaska OS (drop-in) et régénère l'initrd via dracut.
+ .
+ La 3.6.3~beta9 (canal beta, pas apt prod) migre heal locale/bureau/tooltips
+ panel en Rust (`boreal-welcome-rs --heal-session`, TDD), livre boreal-ai.desktop
+ dans le .deb, et fige les contrats QSS/Plymouth/Name=EN par cargo test.
+ .
+ La 3.6.3~beta8 (canal beta, pas apt prod) fait pointer le panel vers les
+ .desktop locaux FR/EN (chemins absolus quicklaunch) — tooltips barre alignés
+ même si Name[en] du système n'est pas lu.
+ .
+ La 3.6.3~beta7 (canal beta, pas apt prod) soigne la locale English quand
+ en_CA est absente (selfheal → en_US + LC_* alignés), force les tooltips
+ barre en anglais via overrides .desktop, rend les bulles opaques à fort
+ contraste, et livre le splash Plymouth « Rabaska » dans le .deb.
+ .
+ La 3.6.3~beta6 (canal beta, pas apt prod) aligne les libellés des icônes
+ bureau (Computer / Trash) sur lang=en au commit welcome et via selfheal —
+ plus de « Cet ordinateur / Corbeille » figés après English + logout.
+ .
+ La 3.6.3~beta5 (canal beta, pas apt prod) propage le choix English au-delà
+ de la page welcome : locale session (environment.d, LXQt, locale.conf,
+ plasma-localerc), menu qui relit lang= à chaque ouverture, repli en_US
+ si en_CA n'est pas générée, message de reconnexion honnête.
+ .
+ La 3.6.3~beta4 (canal beta, pas apt prod) propose FR/EN au premier
+ allumage (étape Langue avant style), pose la locale de session, et
+ complète les textes acheteur en anglais (welcome, menu, update,
+ .desktop).
+ .
+ La 3.6.3~beta3 remonte le filigrane « Rabaska » des fonds d'écran clair
+ et sombre : le bas du texte reste au-dessus de la barre de 60 px même
+ sur l'écran 1366x768 visé (avant : tronqué par la barre).
+ .
+ La 3.6.3~beta2 corrige l'ancrage du menu Rust sous Wayland/labwc (coin
+ bas-gauche au-dessus du bouton « R », plus centré à l'écran).
+ .
+ La 3.6.3~beta1 (canal beta, pas apt prod) sépare davantage la barre
+ claire du bureau (bar #fbf8f2 + filet 2px), et remplace les icônes
+ tray Papirus *-panel (#dfdfdf) par des overrides Boreal en encre
+ Rabaska — bluetooth / volume lisibles sur crème.
+ .
+ N'est pas Microsoft Windows et n'a aucune affiliation avec Microsoft ;
+ identité 100 % originale (aucun asset propriétaire).
+
+Package: boreal-desktop
+Architecture: amd64
 Version: 3.6.4
 Priority: optional
 Section: x11
