@@ -3336,3 +3336,25 @@ Description: Active la session « LXQt (Wayland) » au login (décorations labwc
  arrière propre). Premier paquet livré par le canal de mises à jour
  Boréal — sert aussi de test de bout en bout du canal.
 
+Package: rabaska-dev
+Architecture: amd64
+Version: 1.0.0
+Priority: optional
+Section: admin
+Maintainer: MR Services <apt@mrservices.ca>
+Depends: boreal-desktop, systemd, tar, gzip
+Filename: pool/main/r/rabaska-dev/rabaska-dev_1.0.0_amd64.deb
+Size: 197552
+MD5sum: d33669a7e092d861d7dc6ae5a174640c
+SHA1: f79df41e982d194274b5eed9a3fa474b56b5ad4b
+SHA256: 8d3b44d79619d71ba6943debc884e32210da39380edde26aabd457c5bea6a7a0
+SHA512: 27bde9ff14f525551f49007739b4aba12debb6d4a0b78da7a4a942ec9d06b8ee0404f52206b07a062ce342240f9c1eb80661695e81f98c506f66797cdea5e174
+Description: Rabaska OS - outils du mode developpement
+ Envoie les journaux d'un portable en mode developpement (canal testing) au
+ poste du mainteneur, sur le reseau local : a chaque demarrage (session
+ precedente) et sur demande (sudo rabaska-journaux envoyer).
+ .
+ Publie en testing SEULEMENT. Le gestionnaire de mises a jour l'installe en
+ passant au canal de developpement et le purge en revenant en production :
+ il n'est jamais sur un portable vendu.
+
