@@ -1,25 +1,25 @@
 Architectures: amd64
 Codename: testing
 Components: main
-Date: Mon, 21 Dec 2026 19:55:38 +0000
+Date: Mon, 21 Dec 2026 20:17:01 +0000
 Description: Depot de mises a jour Rabaska OS
 Label: Boreal
 Origin: Boreal
 Suite: testing
 MD5Sum:
- 4d2df86ff2a9386238b249767a54a6ad              184 Release
- 8b6fa5bd57fde73f56cbe8da704011f5           344643 main/binary-amd64/Packages
- e5f234e78f8caa5c14f849a1ed097c54            19704 main/binary-amd64/Packages.gz
+ 9d750294ae9cf99bfae77fb0b7946cf4              184 Release
+ 2b94f10780bc3da069ea7fa40b5de187           368298 main/binary-amd64/Packages
+ 7461549d079bea8c160ec107aa3c10c4            20238 main/binary-amd64/Packages.gz
 SHA1:
- 35e4f247b5cb02c6ab2625ef6e1ff56fbfec6f08              184 Release
- 730931e43e38614249bc561bac66bd9a063b0611           344643 main/binary-amd64/Packages
- 38e48f62286c5ff46c49ac262457e3708de542a8            19704 main/binary-amd64/Packages.gz
+ a770ba3c06c831764005a51cc3769ab11548afb7              184 Release
+ 08a0ae0d690576260048c4c26aa7ccea41ddd917           368298 main/binary-amd64/Packages
+ c2bf02bd6459b167dc8dc16fc57565408cb1c319            20238 main/binary-amd64/Packages.gz
 SHA256:
- 4e9728fbc84361bec85780e7d2312f8438f8404fb3a0281ad174bae8454a0bfc              184 Release
- 95a8e6e49673f34c9acea20398b1ac227d89bbaf7edf39457999a33c0837168d           344643 main/binary-amd64/Packages
- 28a228bbbd990b22efd7d8a373d14efb74606067dfda8486f0da543bdd3e6ed6            19704 main/binary-amd64/Packages.gz
+ 9126420e769acd7e88519978d8661aceb75b1ecfe0d4f1006304271b5c385069              184 Release
+ af303f1a90ee79d4c67dd78fc67cdd331dc923c5d14d630d0029afa00f998e7d           368298 main/binary-amd64/Packages
+ c4c2876af0fcf6ec6e97e25037894ab621772b7d9eb6cf4f9a73e080f7755862            20238 main/binary-amd64/Packages.gz
 SHA512:
- 4e19d04f1b39dceefd0eb04552cf12a312d1bd454d78bb6b44838c69ef8bfcfc6ae2ba689c8d48144e98e99dc3fcae04cffa2f44d30115f4d5aeb0625fda5e14              184 Release
- a85b52220fee3dbd11906491faba862730331c743a537c5e867d7406ae21c8172af3b29942b5070a81187f0946b20376752e0c54c34ea0f4cb09667e1eb56dad           344643 main/binary-amd64/Packages
- ace2f129e2432fe8c8e5b3d0a7f20333b50455be2c33412845e9fd1012edfebf8a77c2a75082ac2bc1a37c624a7a88981d037fcd101c2d083796c1d0acbf1a1d            19704 main/binary-amd64/Packages.gz
-Valid-Until: Tue, 21 Dec 2027 19:55:38 UTC
+ f05391fcf19f466d0e929a4051c4b6fe1d2047420bffd1247c82ec4e06651fda25996e81b60423816c925b87ef9267419c35e15e1f923cf3dc25bce507ae698f              184 Release
+ b6e815f23058ca08b92821fc57107ab83993d6467903b2a66914693459c327d7925dffc27a7c0c239a4883c11ae6f71a3496651554bddde79a1344252c2bbd9f           368298 main/binary-amd64/Packages
+ ebb34e77ba0ebf0478e54801ecfdc950e715733805fd88b3675ad1fe552e7d52e6f7571e02545dc271468a76816a72e5b939edfd6377d04f5a8795eca807dfcc            20238 main/binary-amd64/Packages.gz
+Valid-Until: Tue, 21 Dec 2027 20:17:01 UTC
